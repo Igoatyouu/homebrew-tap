@@ -2,10 +2,17 @@
 
 Homebrew packages for [resecon](https://github.com/Igoatyouu/resecon), a SoftEther VPN client.
 
+Homebrew asks you to trust a third-party tap before using it:
+
+```sh
+brew tap igoatyouu/tap
+brew trust igoatyouu/tap
+```
+
 | System | Install | Updates |
 |---|---|---|
-| macOS (Apple Silicon) | `brew install --cask igoatyouu/tap/resecon` | The app updates itself |
-| Linux | `brew install igoatyouu/tap/resecon` | `brew upgrade resecon` |
+| macOS (Apple Silicon) | `brew install --cask resecon` | The app updates itself |
+| Linux | `brew install resecon` | `brew upgrade resecon` |
 
 After installing, register the VPN daemon once:
 
