@@ -1,6 +1,6 @@
 cask "resecon" do
-  version "0.5.1"
-  sha256 "9010c95c050d33667a04b569666524ee810d4123bfee566a78ce785f97f192c3"
+  version "0.5.2"
+  sha256 "be50f368cccde2550b5014595ecb9b89144fb85af9b01524dc9426a399c04b40"
 
   url "https://github.com/Igoatyouu/resecon/releases/download/v#{version}/resecon-v#{version}-macos-arm64.zip"
   name "resecon"
