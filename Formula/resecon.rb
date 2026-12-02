@@ -15,11 +15,11 @@ class Resecon < Formula
   on_linux do
     on_intel do
       url "https://github.com/Igoatyouu/resecon/releases/download/v#{version}/resecon-v#{version}-linux-amd64.zip"
-      sha256 "003664b4b60324760bc1072da467884849303b946d47dbaa776cf952c3257a5c"
+      sha256 "572630153b02f98e494a8e413e7e782f9d0afe6e98ae1f8b2f559e045ccd962c"
     end
     on_arm do
       url "https://github.com/Igoatyouu/resecon/releases/download/v#{version}/resecon-v#{version}-linux-arm64.zip"
-      sha256 "6c5a49497095b6a3f5f61ad49864e3808b69b88185897a68f4ca3deb13009b7c"
+      sha256 "8f05c2e604ccb9c7a4cb402c1d259f17877787b0d28e1b76fc1cc571d505defa"
     end
   end
 
