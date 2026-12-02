@@ -1,7 +1,7 @@
 class Resecon < Formula
   desc "SoftEther VPN client (command-line tool and daemon)"
   homepage "https://github.com/Igoatyouu/resecon"
-  version "0.5.2"
+  version "0.5.3"
   license "Apache-2.0"
 
   livecheck do
@@ -15,11 +15,11 @@ class Resecon < Formula
   on_linux do
     on_intel do
       url "https://github.com/Igoatyouu/resecon/releases/download/v#{version}/resecon-v#{version}-linux-amd64.zip"
-      sha256 "6b70bacb83a291710f2cdc25e0d1787e8af74b2b4fd71750b4a93012163e6f65"
+      sha256 "003664b4b60324760bc1072da467884849303b946d47dbaa776cf952c3257a5c"
     end
     on_arm do
       url "https://github.com/Igoatyouu/resecon/releases/download/v#{version}/resecon-v#{version}-linux-arm64.zip"
-      sha256 "9b9c778c3d37ed69ac9b4a34d3be076bfb3689736205a3a061bc22bd5c61e40c"
+      sha256 "6c5a49497095b6a3f5f61ad49864e3808b69b88185897a68f4ca3deb13009b7c"
     end
   end
 
