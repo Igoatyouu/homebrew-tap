@@ -1,7 +1,7 @@
 class Resecon < Formula
   desc "SoftEther VPN client (command-line tool and daemon)"
   homepage "https://github.com/Igoatyouu/resecon"
-  version "0.5.4"
+  version "0.5.5"
   license "Apache-2.0"
 
   livecheck do
@@ -15,11 +15,11 @@ class Resecon < Formula
   on_linux do
     on_intel do
       url "https://github.com/Igoatyouu/resecon/releases/download/v#{version}/resecon-v#{version}-linux-amd64.zip"
-      sha256 "062b860dd9e4f274ad0ed52014d4e17438ac85b183804aac9304859a7c8ac455"
+      sha256 "b2fff3ede33ad6d212940b96f488586d2cbd0a62779d011a4a61e60a34b6949d"
     end
     on_arm do
       url "https://github.com/Igoatyouu/resecon/releases/download/v#{version}/resecon-v#{version}-linux-arm64.zip"
-      sha256 "fecdef425d34b8553d27b8076441531f840ad154333d813978f001e83dd51ae4"
+      sha256 "4ec7a9e4910031ef0337ae30e6cd788b7d7961183d5b4bd0b39365c58deebb2d"
     end
   end
 
@@ -29,8 +29,20 @@ class Resecon < Formula
 
   def caveats
     <<~EOS
-      Register the VPN daemon (needed once, and after every brew upgrade):
-        sudo #{opt_bin}/resecon service install
+      Register the VPN daemon, once and again after every brew upgrade. Choose one:
+
+      1. System daemon (recommended). Every program reaches the VPN with no
+         setting: SSH, browsers, curl, ping... It runs as root, like the
+         official SoftEther client's service.
+           sudo #{opt_bin}/resecon service install
+
+      2. User daemon, if you do not want a daemon running as root. SOCKS5 proxy
+         only: nothing reaches the VPN until you configure each program by hand
+         to use the proxy (SSH, Firefox, curl, git...), and ping and traceroute
+         never do.
+           #{opt_bin}/resecon service install --user
+
+      See https://github.com/Igoatyouu/resecon/blob/main/docs/daemon.md
     EOS
   end
 

@@ -1,6 +1,6 @@
 cask "resecon" do
-  version "0.5.4"
-  sha256 "3409228c3676406c3408b77c155e44ea6f9c232f48a7d661d28f1ccee472cc1d"
+  version "0.5.5"
+  sha256 "2fbe04e40a656d0766b4aca18add97e97021fb210801884c55fc9673e33be7e0"
 
   url "https://github.com/Igoatyouu/resecon/releases/download/v#{version}/resecon-v#{version}-macos-arm64.zip"
   name "resecon"
@@ -43,8 +43,20 @@ cask "resecon" do
   ]
 
   caveats <<~EOS
-    Register the VPN daemon (needed once, and after updating with brew):
-      sudo #{HOMEBREW_PREFIX}/bin/resecon service install
+    Register the VPN daemon, once and again after updating with brew. Choose one:
+
+    1. System daemon (recommended). Every program reaches the VPN with no setting:
+       SSH, browsers, curl, ping... It runs as root, like the official SoftEther
+       client's service.
+         sudo #{HOMEBREW_PREFIX}/bin/resecon service install
+
+    2. User daemon, if you do not want a daemon running as root. SOCKS5 proxy
+       only: nothing reaches the VPN until you configure each program by hand
+       to use the proxy (SSH, Firefox, curl, git...), and ping and traceroute
+       never do.
+         #{HOMEBREW_PREFIX}/bin/resecon service install --user
+
+    See https://github.com/Igoatyouu/resecon/blob/main/docs/daemon.md
 
     Then open resecon from Launchpad. It installs its own updates.
   EOS
