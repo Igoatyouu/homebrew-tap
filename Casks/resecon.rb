@@ -1,6 +1,6 @@
 cask "resecon" do
-  version "0.6.1"
-  sha256 "00974074c2cd7d905e4ff80445217191fedcf6d7352efc7a3d038413c1a238a0"
+  version "0.6.2"
+  sha256 "cc20923d15e27b3a420155d836c4336c5e2a57816be942f14281c16051d0b558"
 
   url "https://github.com/Igoatyouu/resecon/releases/download/v#{version}/resecon-v#{version}-macos-arm64.zip"
   name "resecon"
@@ -20,14 +20,6 @@ cask "resecon" do
   app "resecon.app"
   binary "#{appdir}/resecon.app/Contents/MacOS/resecon"
 
-  # resecon is signed ad hoc, not notarized: without this, Gatekeeper refuses to open it
-  postflight_steps do
-    run "/usr/bin/xattr",
-        args:           ["-dr", "com.apple.quarantine", "{{appdir}}/resecon.app"],
-        writable_paths: ["resecon.app"],
-        writable_base:  :appdir
-  end
-
   uninstall launchctl: "io.github.igoatyouu.resecon",
             quit:      "io.github.igoatyouu.resecon",
             delete:    [
@@ -43,6 +35,8 @@ cask "resecon" do
   ]
 
   caveats <<~EOS
+    This ad hoc build is not notarized. Keep Gatekeeper enabled and use an IT-approved distribution.
+
     Register the VPN daemon, once and again after updating with brew. Choose one:
 
     1. System daemon (recommended). Every program reaches the VPN with no setting:
